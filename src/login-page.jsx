@@ -1,0 +1,50 @@
+import { useState } from "react";
+import { Footer } from "./signup-page";
+
+function LogInPage(){
+    return(
+        <div className="h-auto flex flex-col gap-30  items-center bg-gradient-to-b from-red-950 from-1% to-black to-85% overflow-hidden">
+            <HeroSection></HeroSection>
+            <Footer></Footer>
+            
+        </div>
+    )
+}
+
+
+function HeroSection(){
+    const [LogEmail, LogSetEmail] = useState('')
+    const [Value, SetValue] = useState(false)
+    console.log(Value)
+    return(
+        <div className="h-full flex flex-col gap-10">
+                <div className="w-full h-auto p-10">
+                    <header className="">
+                        <img src="/signup-page-image/netflix-logo.svg" alt="" className="h-7 w-auto absolute top-4 left-4 md:h-10 md:top-7 md:left-7 lg:h-11 lg:left-20" />
+                    </header>
+                </div>
+                <div className="flex flex-col gap-6 self-center p-5">
+                    <div>
+                        <h1 className="text-4xl font-bold text-white">Enter your info to sign in</h1>
+                        <h2 className="text-xl font-normal text-zinc-500">Or get started with a new account</h2>
+                    </div>
+                    <form action="" className="flex flex-col gap-3 w-full items-center overflow-hidden">
+                        <div className="relative w-full max-w-lg overflow-hidden">
+                            <input type="email" id="LogEmail" placeholder=" "name="LogInEmail" className="border-1 border-gray-500 h-auto focus:outline-none pt-5 pb-2 px-2 w-full max-w-lg focus:ring-white focus:ring-2 focus:ring-offset-2 focus:ring-offset-black rounded text-md text-white peer"
+                            value={LogEmail} onChange={(e)=>{LogSetEmail(e.target.value)}}/>
+                            <label htmlFor="LogEmail" className="absolute min-w-[230px] text-white text-sm top-1 left-2 peer-focus:top-1 peer-focus:text-sm peer-placeholder-shown:top-3 peer-placeholder-shown:text-lg pointer-events-none transition-all duration-200">Email or mobile number</label>
+                         </div>
+                         <button className="w-full max-w-lg text-white text-2xl p-2 rounded bg-red-700  font-medium">Continue</button>
+                    </form>
+                    <div className="flex flex-col gap-4 items-start">
+                        <button className="text-white font-medium text-base" onClick={()=>{SetValue(!Value)}}>Get Help  ⌵</button>
+                        <p  className={`text-white font-medium text-sm underline ${Value ? "block" : "hidden"}`}> Forgot email or mobile number?</p>
+                        <p className={`text-white font-medium text-sm underline ${Value ? "block" : "hidden"}`}>Learn more about sign-in</p>
+                        <p className="text-zinc-500 text-sm">This page is protected by Google reCAPTCHA to ensure you're not a bot.</p>
+                    </div>
+                </div>
+            </div>
+    )
+}
+
+export default LogInPage;
