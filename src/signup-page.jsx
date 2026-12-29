@@ -1,5 +1,7 @@
 import { useState, useContext, useRef, useEffect} from "react";
 import { useLanguage } from "./App";
+import {Link } from "react-router-dom";
+
 
 
 function Signup(){
@@ -57,13 +59,13 @@ function TopLeft(){
                 <option value="English" className="text-black bg-white">English</option>
                 <option value="Hindi" className="text-black bg-white">हिन्दी </option>
             </select>
-            <a href="" className="
+            <Link to="/in/login" className="
             text-base 
             bg-red-600 
             text-white 
             px-3 
             py-1 
-            rounded">{language === "Hindi" ? "साइन इन करें"  : "Sign In" }</a>
+            rounded">{language === "Hindi" ? "साइन इन करें"  : "Sign In" }</Link>
         </div>)
 }
 
@@ -117,7 +119,8 @@ function MidSection(){
                   focus:ring-offset-black" />
                   <label className="absolute top-3 left-4 text-zinc-400 pointer-events-none text-lg peer-focus:top-1 peer-focus:text-sm transition-all duration-300  ">{language === "English" ? "Email address" : "ईमेल एड्रेस"}</label>
             </div>   
-            <button type="submit"  className=" 
+            <button type="submit"
+              className=" 
                 w-max
                 shrink-0
                 rounded
@@ -216,6 +219,7 @@ const coroselFirst = [
 
 function TrendingSection() {
   const { language } = useContext(useLanguage);
+   const [SelectedMovie, SetSelectedMovie] = useState(null)
 
   // 1. References to the viewport and the complete poster track
   const viewportRef = useRef(null);
@@ -326,6 +330,7 @@ function TrendingSection() {
           {coroselFirst.map((movie) => (
             <div
               key={movie.id}
+              onClick={() => setSelectedMovie(movie)}
               className="h-full aspect-[2/3] shrink-0 rounded-xl overflow-hidden transition-transform duration-300 ease-in-out hover:scale-110"
             >
               <img
@@ -367,6 +372,17 @@ function TrendingSection() {
       </div>
     </div>
   );
+}
+
+
+function ModalPop(){
+ 
+
+  return(
+    <div className="fixed inset-0 flex items-center justify-center bg-black/70">
+
+    </div>
+  )
 }
 
 
@@ -473,9 +489,9 @@ function LastEmail(){
 
 
 
-function Footer(){
+export function Footer(){
   return(
-    <div className="text-white flex flex-col gap-4 p-4">
+    <div className="text-white flex flex-col gap-4 p-4 bg-black border-white w-full">
       <p className="text-zinc-400">Questions? call 000-800-919-1743</p>
       <div className="grid grid-cols-1 gap-y-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 text-base">
           <a href="https://help.netflix.com/support/412" className="text-zinc-400 underline">FAQ</a>
