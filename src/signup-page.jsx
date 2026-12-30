@@ -386,23 +386,25 @@ function ModalPop(){
 }
 
 
-
 function ReasonSection(){
+   const {language} = useContext(useLanguage);
   return(
   <div className=" bg-black overflow-hidden w-full p-5">
-      <h2 className="text-white text-2xl font-medium">More reasons to join</h2>
+      <h2 className="text-white text-2xl font-medium">{language === "Hindi" ? "शामिल होने की ज़्यादा वजहें"  : "More reasons to join" }</h2>
       <div className=" h-auto relative mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2 xl:grid-cols-4  ">
-        <Card title="Enjoy on your TV" description="Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more." img="/signup-page-image/Reason/image1.png" className=""> </Card>
-        <Card title="Download your shows to watch offline" description="Save your favourites easily and always have something to watch." img="/signup-page-image/Reason/image2.png" className=""></Card>
-        <Card title="Watch everywhere" description="Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV." img="/signup-page-image/Reason/image3.png" className=""></Card>
-        <Card title="Create profiles for kids" description="Send kids on adventures with their favourite characters in a space made just for them — free with your membership.
+        <Card title={language === "Hindi" ? "अपने टीवी पर आनंद लें" : "Enjoy on your TV"} description={language === "Hindi" ? "स्मार्ट टीवी, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray प्लेयर और अन्य डिवाइस पर देखें।" : "Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more."} img="/signup-page-image/Reason/image1.png" className=""> </Card>
 
-" img="/signup-page-image/Reason/image4.png" className=""></Card>
+        <Card title={language === "Hindi" ? "अपने शो डाउनलोड करके ऑफ़लाइन देखें" : "Download your shows to watch offline"} description={language === "Hindi" ? "अपने पसंदीदा शो आसानी से सेव करें और हमेशा कुछ देखने के लिए तैयार रखें।" : "Save your favourites easily and always have something to watch."} img="/signup-page-image/Reason/image2.png" className=""></Card>
+
+        <Card title={language === "Hindi" ? "हर जगह देखें" : "Watch everywhere"} description={language === "Hindi" ? "अपने फ़ोन, टैबलेट, लैपटॉप और टीवी पर अनगिनत फ़िल्में और टीवी शो देखें।" : "Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV."} img="/signup-page-image/Reason/image3.png" className=""></Card>
+
+        <Card title={language === "Hindi" ? "बच्चों के लिए प्रोफ़ाइल बनाएँ" : "Create profiles for kids"} description={language === "Hindi" ? "बच्चों को उनके पसंदीदा किरदारों के साथ रोमांचक दुनिया में जाने दें, एक ऐसी जगह पर जो सिर्फ़ उनके लिए बनाई गई है — आपकी सदस्यता के साथ मुफ़्त।" : "Send kids on adventures with their favourite characters in a space made just for them — free with your membership."} img="/signup-page-image/Reason/image4.png" className=""></Card>
 
       </div>
 
   </div>)
 }
+
 
 
 function Card({title, description, img}){
@@ -418,39 +420,40 @@ function Card({title, description, img}){
 }
 
 
+
 function QuestionBox(){
+  const {language} = useContext(useLanguage);
+
   return(
   <div className="  bg-black w-full h-auto flex flex-col gap-4 p-8 mx-auto ">
-      <h2 className="text-base font-medium text-white text-lg font-medium">Frequently Asked Question</h2>
+      <h2 className="text-white text-lg font-medium">{language === "Hindi" ? "अक्सर पूछे जाने वाले सवाल" : "Frequently Asked Questions"}</h2>
       <div className="flex flex-col gap-4 lg:flex-row lg:justify-around ">
         <div className="flex flex-col gap-4  flex-1">
-          <Question question="What is Netflix" answer="Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more – on thousands of internet-connected devices.
-
-          You can watch as much as you want, whenever you want, without a single ad – all for one low monthly price. There's always something new to discover, and new TV shows and movies are added every week!"> 
+          <Question question={language === "Hindi" ? "Netflix क्या है?" : "What is Netflix?"} answer={language === "Hindi" ? "Netflix एक स्ट्रीमिंग सेवा है जो हज़ारों इंटरनेट से जुड़े डिवाइस पर पुरस्कार विजेता टीवी शो, फ़िल्में, एनीमे, डॉक्यूमेंट्री और बहुत कुछ उपलब्ध कराती है।\n\nआप जितना चाहें, जब चाहें, बिना किसी विज्ञापन के देख सकते हैं — एक कम मासिक कीमत पर। देखने के लिए हमेशा कुछ नया होता है और हर हफ़्ते नए टीवी शो और फ़िल्में जोड़ी जाती हैं!" : "Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more – on thousands of internet-connected devices.\n\nYou can watch as much as you want, whenever you want, without a single ad – all for one low monthly price. There's always something new to discover, and new TV shows and movies are added every week!"}> 
           </Question>
-          <Question question="How much does Netflix cost?" answer="Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649/month.">
-          </Question>
-          <Question question=" Where can i watch?" answer="Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.
 
-          You can also download your favourite shows with the iOS or Android app. Use downloads to watch while you're on the go and without an internet connection. Take Netflix with you anywhere."></Question>
+          <Question question={language === "Hindi" ? "Netflix की कीमत कितनी है?" : "How much does Netflix cost?"} answer={language === "Hindi" ? "अपने स्मार्टफ़ोन, टैबलेट, स्मार्ट टीवी, लैपटॉप या स्ट्रीमिंग डिवाइस पर Netflix देखें। सभी प्लान एक निश्चित मासिक शुल्क पर उपलब्ध हैं। प्लान ₹149 से ₹649 प्रति माह तक हैं।" : "Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649/month."}>
+          </Question>
+
+          <Question question={language === "Hindi" ? "मैं Netflix कहाँ देख सकता हूँ?" : "Where can I watch?"} answer={language === "Hindi" ? "कहीं भी, कभी भी देखें। अपने Netflix अकाउंट से साइन इन करें और netflix.com पर अपने कंप्यूटर या Netflix ऐप वाले किसी भी इंटरनेट से जुड़े डिवाइस पर तुरंत देखना शुरू करें। इसमें स्मार्ट टीवी, स्मार्टफ़ोन, टैबलेट, स्ट्रीमिंग मीडिया प्लेयर और गेम कंसोल शामिल हैं।\n\nआप iOS या Android ऐप से अपने पसंदीदा शो डाउनलोड भी कर सकते हैं। डाउनलोड की मदद से आप बिना इंटरनेट कनेक्शन के भी सफ़र के दौरान देख सकते हैं। Netflix को कहीं भी अपने साथ ले जाएँ।" : "Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.\n\nYou can also download your favourite shows with the iOS or Android app. Use downloads to watch while you're on the go and without an internet connection. Take Netflix with you anywhere."}></Question>
       </div>
 
       <div className="flex flex-col gap-4 flex-1">
-          <Question question="How do i cancel?" answer="Netflix is flexible. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime.">
+          <Question question={language === "Hindi" ? "मैं अपनी सदस्यता कैसे रद्द कर सकता हूँ?" : "How do I cancel?"} answer={language === "Hindi" ? "Netflix एक लचीली सेवा है। आप केवल दो क्लिक में अपना अकाउंट ऑनलाइन आसानी से रद्द कर सकते हैं। कोई रद्दीकरण शुल्क नहीं है — आप कभी भी अपनी सदस्यता शुरू या बंद कर सकते हैं।" : "Netflix is flexible. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime."}>
 
           </Question>
-          <Question question=" What can i watch on Netflix" answer="Netflix has an extensive library of feature films, documentaries, shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.">
+
+          <Question question={language === "Hindi" ? "मैं Netflix पर क्या देख सकता हूँ?" : "What can I watch on Netflix?"} answer={language === "Hindi" ? "Netflix पर फ़ीचर फ़िल्मों, डॉक्यूमेंट्री, शो, एनीमे, पुरस्कार विजेता Netflix ओरिजिनल और बहुत कुछ की एक विशाल लाइब्रेरी उपलब्ध है। आप जितना चाहें, जब चाहें देख सकते हैं।" : "Netflix has an extensive library of feature films, documentaries, shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want."}>
 
           </Question>
-          <Question question="Is Netflix good for kids?" answer="The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and films in their own space.
 
-    Kids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don’t want kids to see."></Question>
+          <Question question={language === "Hindi" ? "क्या Netflix बच्चों के लिए अच्छा है?" : "Is Netflix good for kids?"} answer={language === "Hindi" ? "Netflix Kids का अनुभव आपकी सदस्यता में शामिल है। यह माता-पिता को नियंत्रण देता है, जबकि बच्चे अपनी अलग जगह में परिवार के अनुकूल टीवी शो और फ़िल्मों का आनंद ले सकते हैं।\n\nबच्चों की प्रोफ़ाइल में PIN से सुरक्षित पैरेंटल कंट्रोल होते हैं, जिनकी मदद से आप बच्चों के देखने के लिए कंटेंट की उम्र सीमा तय कर सकते हैं और उन खास टाइटल को ब्लॉक कर सकते हैं जिन्हें आप नहीं दिखाना चाहते।" : "The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and films in their own space.\n\nKids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don’t want kids to see."}></Question>
     </div>
         
 </div>
 </div>)
 }
-  
+
       
 
 function Question({question, answer}){
@@ -468,19 +471,27 @@ console.log(set)
   )
 }
 
+
 function LastEmail(){
+  const {language} = useContext(useLanguage);
   const [email, setEmail] = useState("")
   return(
     <div className="text-white flex flex-col gap-3 w-full overflow-hidden">
-      <p className="text-base text-white  text-center">Ready to watch? Enter your email to create or restart your membership.</p>
-      <form  onSubmit={(e) => e.preventDefault()} className="flex flex-row gap-3 w-full flex-wrap relative  justify-center p-2 ">
+      <p className="text-base text-white text-center">
+        {language === "Hindi" ? "देखने के लिए तैयार हैं? अपनी सदस्यता शुरू करने या फिर से शुरू करने के लिए अपना ईमेल पता दर्ज करें।" : "Ready to watch? Enter your email to create or restart your membership."}
+      </p>
+      <form onSubmit={(e) => e.preventDefault()} className="flex flex-row gap-3 w-full flex-wrap relative justify-center p-2 ">
         <div className="md:w-lg">
             <div className="relative w-full">
-              <input type="email" onChange={(e)=>{setEmail(e.target.value)}} id="second-email" name="email" placeholder="" className={` w-full border focus:ring-2 ring-offset-4 outline-none rounded ring-offset-black peer px-3 pt-6 pb-2 " value={email}`} />
-              <label htmlFor="second-email" className={`absolute top-1 left-3 peer-focus:top-1 transition-all duration-300 pointer-events-none peer-placeholder-shown:top-5` }>Email address</label>
+              <input type="email" onChange={(e)=>{setEmail(e.target.value)}} id="second-email" value={email} name="email" placeholder="" className={` w-full border focus:ring-2 ring-offset-4 outline-none rounded ring-offset-black peer px-3 pt-6 pb-2 `} />
+              <label htmlFor="second-email" className={`absolute top-1 left-3 peer-focus:top-1 transition-all duration-300 pointer-events-none peer-placeholder-shown:top-5` }>
+                {language === "Hindi" ? "ईमेल पता" : "Email address"}
+              </label>
           </div>
         </div>
-        <button className="px-5 py-4  text-lg font-bold bg-red-600 rounded-sm shrink-0">Get Started&nbsp;&nbsp;&nbsp;〉</button>
+        <button className="px-5 py-4 text-lg font-bold bg-red-600 rounded-sm shrink-0">
+          {language === "Hindi" ? "शुरू करें" : "Get Started"}&nbsp;&nbsp;&nbsp;〉
+        </button>
       </form>
     
     </div>
@@ -489,35 +500,43 @@ function LastEmail(){
 
 
 
+
 export function Footer(){
+  const {language} = useContext(useLanguage);
+
   return(
     <div className="text-white flex flex-col gap-4 p-4 bg-black border-white w-full">
-      <p className="text-zinc-400">Questions? call 000-800-919-1743</p>
+      <p className="text-zinc-400">
+        {language === "Hindi" ? "कोई सवाल है? कॉल करें 000-800-919-1743" : "Questions? call 000-800-919-1743"}
+      </p>
+
       <div className="grid grid-cols-1 gap-y-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 text-base">
-          <a href="https://help.netflix.com/support/412" className="text-zinc-400 underline">FAQ</a>
-          <a href="https://help.netflix.com/" className="text-zinc-400 underline">Help Centre</a>
-          <a href="https://www.netflix.com/youraccount" className="text-zinc-400 underline">Account</a>
-          <a href="https://media.netflix.com/" className="text-zinc-400 underline">Media Centre</a>
-          <a href="http://ir.netflix.com/" className="text-zinc-400 underline">Investor Relations</a>
-          <a href="https://jobs.netflix.com/jobs" className="text-zinc-400 underline">Jobs</a>
-          <a href="https://www.netflix.com/watch" className="text-zinc-400 underline">Ways to Watch</a>
-          <a href="https://help.netflix.com/legal/termsofuse" className="text-zinc-400 underline">Terms of Use</a>
-          <a href="https://help.netflix.com/legal/privacy" className="text-zinc-400 underline">Privacy</a>
-          <a href="https://www.netflix.com/in/#" className="text-zinc-400 underline">Cookie Preferences</a>
-          <a href="https://help.netflix.com/legal/corpinfo" className="text-zinc-400 underline">Corporate Information</a>
-          <a href="https://help.netflix.com/contactus" className="text-zinc-400 underline">Contact Us</a>
-          <a href="https://fast.com/" className="text-zinc-400 underline">Speed Test</a>
-          <a href="https://help.netflix.com/legal/notices" className="text-zinc-400 underline">Legal Notices</a>
-          <a href="https://www.netflix.com/in/browse/genre/839338" className="text-zinc-400 underline">Only on Netflix</a>
+          <a href="https://help.netflix.com/support/412" className="text-zinc-400 underline">{language === "Hindi" ? "अक्सर पूछे जाने वाले सवाल" : "FAQ"}</a>
+          <a href="https://help.netflix.com/" className="text-zinc-400 underline">{language === "Hindi" ? "सहायता केंद्र" : "Help Centre"}</a>
+          <a href="https://www.netflix.com/youraccount" className="text-zinc-400 underline">{language === "Hindi" ? "अकाउंट" : "Account"}</a>
+          <a href="https://media.netflix.com/" className="text-zinc-400 underline">{language === "Hindi" ? "मीडिया केंद्र" : "Media Centre"}</a>
+          <a href="http://ir.netflix.com/" className="text-zinc-400 underline">{language === "Hindi" ? "निवेशक संबंध" : "Investor Relations"}</a>
+          <a href="https://jobs.netflix.com/jobs" className="text-zinc-400 underline">{language === "Hindi" ? "नौकरियाँ" : "Jobs"}</a>
+          <a href="https://www.netflix.com/watch" className="text-zinc-400 underline">{language === "Hindi" ? "देखने के तरीके" : "Ways to Watch"}</a>
+          <a href="https://help.netflix.com/legal/termsofuse" className="text-zinc-400 underline">{language === "Hindi" ? "उपयोग की शर्तें" : "Terms of Use"}</a>
+          <a href="https://help.netflix.com/legal/privacy" className="text-zinc-400 underline">{language === "Hindi" ? "गोपनीयता" : "Privacy"}</a>
+          <a href="https://www.netflix.com/in/#" className="text-zinc-400 underline">{language === "Hindi" ? "कुकी प्राथमिकताएँ" : "Cookie Preferences"}</a>
+          <a href="https://help.netflix.com/legal/corpinfo" className="text-zinc-400 underline">{language === "Hindi" ? "कॉर्पोरेट जानकारी" : "Corporate Information"}</a>
+          <a href="https://help.netflix.com/contactus" className="text-zinc-400 underline">{language === "Hindi" ? "हमसे संपर्क करें" : "Contact Us"}</a>
+          <a href="https://fast.com/" className="text-zinc-400 underline">{language === "Hindi" ? "स्पीड टेस्ट" : "Speed Test"}</a>
+          <a href="https://help.netflix.com/legal/notices" className="text-zinc-400 underline">{language === "Hindi" ? "कानूनी सूचनाएँ" : "Legal Notices"}</a>
+          <a href="https://www.netflix.com/in/browse/genre/839338" className="text-zinc-400 underline">{language === "Hindi" ? "सिर्फ़ Netflix पर" : "Only on Netflix"}</a>
       </div>
-      <p className="text-zinc-400">Netflix India</p>
-      <p className="text-zinc-600 text-sm">This page is protected by Google reCAPTCHA to ensure you're not a bot.</p>
+
+      <p className="text-zinc-400">{language === "Hindi" ? "Netflix भारत" : "Netflix India"}</p>
+
+      <p className="text-zinc-600 text-sm">
+        {language === "Hindi" ? "यह पेज Google reCAPTCHA द्वारा सुरक्षित है ताकि यह सुनिश्चित किया जा सके कि आप बॉट नहीं हैं।" : "This page is protected by Google reCAPTCHA to ensure you're not a bot."}
+      </p>
     
     </div>
   )
 }
-
-
 
 
 
